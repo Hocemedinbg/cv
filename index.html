@@ -48,7 +48,7 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700&family=Noto+Kufi+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
     
     <!-- Schema.org Structured Data -->
  <script type="application/ld+json">
@@ -71,6 +71,7 @@
       "Houcemedine Benghorbel",
       "Hocemedine Benghorbel",
       "Houssemeddine Ben Ghorbal",
+      "حسام الدين بن غربال",
       "Houssam Eddine Ben Ghorbel",
       "Houcem El Din Benghorbel",
       "Husam El-Din Benghorbel"
@@ -385,6 +386,43 @@
             background: rgba(255, 255, 255, 0.25);
             color: white;
             border-color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* ===== Sélecteur de langue (EN / FR / AR) ===== */
+        .lang-switcher {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1.25rem;
+        }
+
+        .lang-btn {
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            font-family: var(--font-body);
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            border: 1.5px solid rgba(255, 255, 255, 0.3);
+            transition: var(--transition);
+        }
+
+        .lang-btn:hover {
+            background: rgba(255, 255, 255, 0.25);
+            color: white;
+        }
+
+        .lang-btn:focus-visible {
+            outline: 2px solid white;
+            outline-offset: 2px;
+        }
+
+        .lang-btn.is-active {
+            background: white;
+            color: var(--primary);
+            border-color: white;
         }
 
         /* ===== Navigation ===== */
@@ -966,6 +1004,11 @@
                 justify-content: center;
             }
 
+            .lang-switcher {
+                justify-content: center;
+                margin-top: 1rem;
+            }
+
             .nav-links {
                 gap: 0.25rem;
             }
@@ -1043,7 +1086,7 @@
                 print-color-adjust: exact;
             }
 
-            nav, .cta-buttons, .back-to-top {
+            nav, .cta-buttons, .back-to-top, .lang-switcher {
                 display: none !important;
             }
 
@@ -1198,7 +1241,7 @@
     display: block !important;    /* Assure que l'image est traitée comme un bloc */
     
     /* 3. La Bordure ! */
-    border: 5px solid white !important; /* Bordure épaisse 5px, de couleur verte (#00c793) */
+    border: 5px solid #00c793 !important; /* Bordure épaisse 5px, de couleur verte (#00c793) */
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.3) !important; /* Ajoute une petite ombre pour l'effet "pop" */
 }
 
@@ -1225,6 +1268,26 @@
         .social-link .ic { width: 20px; height: 20px; }
         .language-flag { display: flex; justify-content: center; }
         .lang-code { display: inline-flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 50%; background: var(--gradient); color: #ffffff; font-size: 1.1rem; font-weight: 700; letter-spacing: 0.04em; }
+
+        /* ===== RTL — ajustements pour l'arabe ===== */
+        [dir="rtl"] body { font-family: 'Noto Kufi Arabic', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+        [dir="rtl"] h1, [dir="rtl"] h2, [dir="rtl"] h3, [dir="rtl"] h4 { font-family: 'Noto Kufi Arabic', 'Inter', sans-serif; }
+        [dir="rtl"] .timeline { padding-left: 0; padding-right: 2rem; }
+        [dir="rtl"] .timeline::before { left: auto; right: 0; }
+        [dir="rtl"] .timeline-item { padding-left: 0; padding-right: 2rem; }
+        [dir="rtl"] .timeline-item::before { left: auto; right: -2rem; transform: translateX(5.5px); }
+        [dir="rtl"] .experience-description ul { padding-left: 0; padding-right: 1.25rem; }
+        [dir="rtl"] .experience-meta { text-align: left; }
+        [dir="rtl"] nav.is-stuck .nav-avatar { margin-right: 0; margin-left: 1rem; }
+        [dir="rtl"] .portfolio-link:hover svg { transform: translateX(-3px); }
+
+        @media (max-width: 768px) {
+            [dir="rtl"] .timeline { padding-right: 1.5rem; }
+            [dir="rtl"] .timeline-item { padding-right: 1.5rem; }
+            [dir="rtl"] .timeline-item::before { right: -1.5rem; }
+            [dir="rtl"] .experience-meta { text-align: right; }
+            [dir="rtl"] nav.is-stuck .nav-avatar { margin-left: 0.75rem; }
+        }
     </style>
  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎯</text></svg>">
 
@@ -1257,14 +1320,19 @@
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
                             Contact Me
                         </a>
-                        <a href="https://www.linkedin.com/in/hocemedine-benghorbel" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" aria-label="View LinkedIn Profile">
+                        <a href="https://www.linkedin.com/in/hocemedine-benghorbel" data-linkedin target="_blank" rel="noopener noreferrer" class="btn btn-secondary" aria-label="View LinkedIn Profile">
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
                             LinkedIn
                         </a>                        
-                        <a href="Hocemedin_Benghorbel_CV.pdf" download="Hocemedin_Benghorbel_CV.pdf" class="btn btn-secondary" aria-label="Download CV in PDF format">
+                        <a href="Hocemedin_Benghorbel_CV.pdf" download="Hocemedin_Benghorbel_CV.pdf" data-cv class="btn btn-secondary" aria-label="Download CV in PDF format">
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
                             Download CV
                         </a>
+                    </div>
+                    <div class="lang-switcher" role="group" aria-label="Language / Langue / اللغة">
+                        <button type="button" class="lang-btn is-active" data-lang="en" aria-pressed="true">EN</button>
+                        <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false">FR</button>
+                        <button type="button" class="lang-btn" data-lang="ar" aria-pressed="false">عربي</button>
                     </div>
                 </div>
             </div>
@@ -1872,7 +1940,7 @@
                             <span>Send me a message</span>
                         </div>
                     </a>
-                    <a href="https://www.linkedin.com/in/hocemedine-benghorbel" target="_blank" rel="noopener noreferrer" class="card contact-card animate-fade-in" style="animation-delay: 0.2s;">
+                    <a href="https://www.linkedin.com/in/hocemedine-benghorbel" data-linkedin target="_blank" rel="noopener noreferrer" class="card contact-card animate-fade-in" style="animation-delay: 0.2s;">
                         <div class="contact-icon"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg></div>
                         <div class="contact-details">
                             <h4>LinkedIn</h4>
@@ -1903,7 +1971,7 @@
                     <a href="https://docs.google.com/forms/d/e/1FAIpQLSfVKzyPaCrRbK5pS1qpYHxpnn_mshf8TFBA0S-Qy6y3DU23Hg/viewform?usp=header" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Contact Form">
                         <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></svg>
                     </a>
-                    <a href="https://www.linkedin.com/in/hocemedine-benghorbel" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="LinkedIn">
+                    <a href="https://www.linkedin.com/in/hocemedine-benghorbel" data-linkedin target="_blank" rel="noopener noreferrer" class="social-link" aria-label="LinkedIn">
                         <svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
                     </a>                   
                 </div>
@@ -1995,6 +2063,963 @@
             }, { threshold: 0 });
             observer.observe(header);
         })();
+    </script>
+
+    <!-- ===== i18n : selecteur de langue EN/FR/AR + SEO + CV/LinkedIn par langue ===== -->
+    <script>
+/* =====================================================================
+   SYSTÈME MULTILINGUE — Anglais (défaut) / Français / Arabe
+   ---------------------------------------------------------------------
+   PERSONNALISATION — c'est ici et uniquement ici que tu interviens :
+
+   1) FICHIERS CV PDF — dépose tes 3 PDF à la racine du repo
+      (à côté de index.html) avec ces noms EXACTS :
+        • Anglais   : Hocemedin_Benghorbel_CV.pdf      (déjà en place)
+        • Français  : Hocemedin_Benghorbel_CV_FR.pdf   (à déposer)
+        • Arabe     : Hocemedin_Benghorbel_CV_AR.pdf   (à déposer)
+      Tu préfères d'autres noms de fichiers ? Change-les dans
+      CONFIG.cvFiles ci-dessous (garde l'extension .pdf).
+
+   2) LIENS LINKEDIN PAR LANGUE — colle tes liens dans CONFIG.linkedin :
+        • Anglais   : ton profil LinkedIn actuel (anglais)
+        • Français  : colle ici le lien LinkedIn de ta version française
+        • Arabe     : colle ici le lien LinkedIn de ta version arabe
+   ===================================================================== */
+(function () {
+    'use strict';
+
+    var CONFIG = {
+        cvFiles: {
+            en: 'Hocemedin_Benghorbel_CV.pdf',      /* <- CV anglais (racine du repo) */
+            fr: 'Hocemedin_Benghorbel_CV_FR.pdf',   /* <- METS ICI le nom exact de ton CV FRANÇAIS */
+            ar: 'Hocemedin_Benghorbel_CV_AR.pdf'    /* <- METS ICI le nom exact de ton CV ARABE */
+        },
+        linkedin: {
+            en: 'https://www.linkedin.com/in/hocemedine-benghorbel', /* <- profil LinkedIn (anglais) */
+            fr: 'https://www.linkedin.com/in/hocemedine-benghorbel', /* <- METS ICI ton lien LinkedIn FRANÇAIS */
+            ar: 'https://www.linkedin.com/in/hocemedine-benghorbel'  /* <- METS ICI ton lien LinkedIn ARABE */
+        },
+        seo: {
+            en: { locale: 'en_US' },
+            fr: {
+                title: "Hocemedin Benghorbel • Rédacteur Technique • Docs-as-Code • Documentation assistée par l'IA",
+                description: "Rédacteur technique spécialisé en docs-as-code, documentation produit et vidéo, et workflows assistés par l'IA (Markdown, Git, Hugo). Basé à Tunis, en Tunisie. Certifié ISTQB.",
+                locale: 'fr_FR'
+            },
+            ar: {
+                title: "حسام الدين بن غربال • كاتب تقني • التوثيق ككود • توثيق بمساعدة الذكاء الاصطناعي",
+                description: "كاتب تقني متخصص في التوثيق ككود (Docs-as-Code) وتوثيق المنتجات والفيديو وسير العمل المدعوم بالذكاء الاصطناعي (Markdown وGit وHugo). مقيم في تونس. حاصل على شهادة ISTQB.",
+                locale: 'ar_TN'
+            }
+        },
+        storageKey: 'cv-site-lang',
+        langs: ['en', 'fr', 'ar']
+    };
+
+    var T = {};            /* traductions FR / AR (définies plus bas) */
+    var EN = null;         /* instantané exact du contenu anglais d'origine */
+    var current = 'en';
+    var STATUS = { errors: [] };
+
+    function err(msg) { STATUS.errors.push(msg); }
+
+    /* ---------- helpers : texte autour des icônes SVG ---------- */
+    function coreNode(el, first) {
+        if (!el) return null;
+        var nodes = [], i, n;
+        for (i = 0; i < el.childNodes.length; i++) {
+            n = el.childNodes[i];
+            if (n.nodeType === 3 && n.nodeValue && n.nodeValue.trim() !== '') nodes.push(n);
+        }
+        if (!nodes.length) return null;
+        return first ? nodes[0] : nodes[nodes.length - 1];
+    }
+    function getCore(el, first) {
+        var n = coreNode(el, first);
+        return n ? n.nodeValue.trim() : '';
+    }
+    function setCore(el, txt, first) {
+        var n = coreNode(el, first);
+        if (!n) { return false; }
+        var lead = (n.nodeValue.match(/^\s*/) || [''])[0];
+        var trail = (n.nodeValue.match(/\s*$/) || [''])[0];
+        n.nodeValue = lead + txt + trail;
+        return true;
+    }
+    function texts(sel, root) {
+        return Array.prototype.map.call((root || document).querySelectorAll(sel), function (e) {
+            return e.textContent.trim();
+        });
+    }
+    function setList(sel, arr, root) {
+        var els = (root || document).querySelectorAll(sel);
+        if (els.length !== arr.length) {
+            err(sel + ' : ' + els.length + ' éléments trouvés vs ' + arr.length + ' traductions');
+            return;
+        }
+        for (var i = 0; i < els.length; i++) els[i].textContent = arr[i];
+    }
+    function setListHtml(sel, arr, root) {
+        var els = (root || document).querySelectorAll(sel);
+        if (els.length !== arr.length) {
+            err(sel + ' : ' + els.length + ' éléments trouvés vs ' + arr.length + ' traductions');
+            return;
+        }
+        for (var i = 0; i < els.length; i++) els[i].innerHTML = arr[i];
+    }
+    function setCoreList(sel, arr, first, root) {
+        var els = (root || document).querySelectorAll(sel);
+        if (els.length !== arr.length) {
+            err(sel + ' : ' + els.length + ' éléments trouvés vs ' + arr.length + ' traductions');
+            return;
+        }
+        for (var i = 0; i < els.length; i++) setCore(els[i], arr[i], first);
+    }
+
+    /* ---------- capture de l'anglais d'origine (instantané exact) ---------- */
+    function captureAll() {
+        var s = {};
+        s.title = document.title;
+        var md = document.querySelector('meta[name="description"]');
+        s.metaDesc = md ? md.getAttribute('content') : '';
+        var ogT = document.querySelector('meta[property="og:title"]');
+        var ogD = document.querySelector('meta[property="og:description"]');
+        var twT = document.querySelector('meta[name="twitter:title"]');
+        var twD = document.querySelector('meta[name="twitter:description"]');
+        s.ogTitle = ogT ? ogT.getAttribute('content') : '';
+        s.ogDesc = ogD ? ogD.getAttribute('content') : '';
+        s.twTitle = twT ? twT.getAttribute('content') : '';
+        s.twDesc = twD ? twD.getAttribute('content') : '';
+        var skip = document.querySelector('a.sr-only');
+        s.skip = skip ? skip.textContent.trim() : '';
+        var navEl = document.querySelector('nav');
+        s.navAria = navEl ? (navEl.getAttribute('aria-label') || '') : '';
+        s.nav = texts('.nav-links a');
+        s.h1 = document.querySelector('.header-text h1').textContent.trim();
+        s.tagline = document.querySelector('.header-text .tagline').textContent.trim();
+        s.headerLoc = getCore(document.querySelector('.header-text .location'), false);
+        var btns = document.querySelectorAll('.cta-buttons .btn');
+        s.btnContact = { text: getCore(btns[0], false), aria: btns[0].getAttribute('aria-label') || '' };
+        s.btnLinkedin = { text: getCore(btns[1], false), aria: btns[1].getAttribute('aria-label') || '' };
+        s.btnCv = { text: getCore(btns[2], false), aria: btns[2].getAttribute('aria-label') || '' };
+        s.headings = {
+            summary: document.querySelector('#summary-heading').textContent.trim(),
+            skills: document.querySelector('#skills-heading').textContent.trim(),
+            experience: document.querySelector('#experience-heading').textContent.trim(),
+            certifications: document.querySelector('#certifications-heading').textContent.trim(),
+            education: document.querySelector('#education-heading').textContent.trim(),
+            languages: document.querySelector('#languages-heading').textContent.trim(),
+            awards: document.querySelector('#awards-heading').textContent.trim(),
+            portfolio: document.querySelector('#portfolio-heading').textContent.trim(),
+            contact: document.querySelector('#contact-heading').textContent.trim()
+        };
+        s.summary = Array.prototype.map.call(document.querySelectorAll('.summary-card p'), function (e) { return e.innerHTML; });
+        s.skillTitles = Array.prototype.map.call(document.querySelectorAll('.skill-category h3'), function (e) { return getCore(e, false); });
+        s.skillTagsByCat = Array.prototype.map.call(document.querySelectorAll('.skill-category'), function (cat) { return texts('.skill-tag', cat); });
+        s.exp = Array.prototype.map.call(document.querySelectorAll('.timeline-item'), function (it) {
+            return {
+                title: it.querySelector('.experience-title h3').textContent.trim(),
+                date: it.querySelector('.experience-meta .date').textContent.trim(),
+                location: getCore(it.querySelector('.experience-meta .location'), false),
+                bullets: Array.prototype.map.call(it.querySelectorAll('.experience-description li'), function (li) { return li.innerHTML; })
+            };
+        });
+        s.certs = Array.prototype.map.call(document.querySelectorAll('.certification-card'), function (c) {
+            return {
+                h4: c.querySelector('.cert-details h4').textContent.trim(),
+                span: c.querySelector('.cert-details span').textContent.trim(),
+                link: getCore(c.querySelector('.cert-link'), true)
+            };
+        });
+        s.edu = {
+            h3: document.querySelector('.education-details h3').textContent.trim(),
+            school: document.querySelector('.education-details .school').textContent.trim(),
+            major: document.querySelector('.education-details p:not(.school):not(.year)').innerHTML,
+            year: getCore(document.querySelector('.education-details .year'), false)
+        };
+        s.langs = Array.prototype.map.call(document.querySelectorAll('.language-card'), function (c) {
+            return { h4: c.querySelector('h4').textContent.trim(), level: c.querySelector('.language-level').textContent.trim() };
+        });
+        s.award = {
+            h3: document.querySelector('.award-details h3').textContent.trim(),
+            org: document.querySelector('.award-details p:not(.year)').textContent.trim(),
+            year: getCore(document.querySelector('.award-details .year'), false)
+        };
+        s.portfolio = Array.prototype.map.call(document.querySelectorAll('.portfolio-item'), function (c) {
+            return {
+                badge: c.querySelector('.portfolio-type-badge').textContent.trim(),
+                h4: c.querySelector('.portfolio-content h4').textContent.trim(),
+                p: c.querySelector('.portfolio-content p').textContent.trim(),
+                tags: texts('.portfolio-tag', c),
+                link: getCore(c.querySelector('.portfolio-link'), true)
+            };
+        });
+        s.contact = Array.prototype.map.call(document.querySelectorAll('.contact-card'), function (c) {
+            return { h4: c.querySelector('.contact-details h4').textContent.trim(), span: c.querySelector('.contact-details span').textContent.trim() };
+        });
+        var fps = document.querySelectorAll('.footer-content p');
+        s.footerCopy = fps[0] ? fps[0].textContent.trim() : '';
+        s.footerTagline = fps[1] ? fps[1].textContent.trim() : '';
+        var bt = document.querySelector('.back-to-top a');
+        s.backTop = bt ? bt.textContent.trim() : '';
+        var soc = document.querySelector('.social-links a:not([data-linkedin])');
+        s.socialFormAria = soc ? (soc.getAttribute('aria-label') || '') : '';
+        return s;
+    }
+
+    /* ---------- application d'un état de langue ---------- */
+    function applyAll(s) {
+        var skip = document.querySelector('a.sr-only');
+        if (skip) skip.textContent = s.skip;
+        var navEl = document.querySelector('nav');
+        if (navEl) navEl.setAttribute('aria-label', s.navAria);
+        setList('.nav-links a', s.nav);
+        document.querySelector('.header-text h1').textContent = s.h1;
+        document.querySelector('.header-text .tagline').textContent = s.tagline;
+        setCore(document.querySelector('.header-text .location'), s.headerLoc, false);
+        var btns = document.querySelectorAll('.cta-buttons .btn');
+        if (btns.length === 3) {
+            setCore(btns[0], s.btnContact.text, false); btns[0].setAttribute('aria-label', s.btnContact.aria);
+            setCore(btns[1], s.btnLinkedin.text, false); btns[1].setAttribute('aria-label', s.btnLinkedin.aria);
+            setCore(btns[2], s.btnCv.text, false); btns[2].setAttribute('aria-label', s.btnCv.aria);
+        } else { err('cta-buttons : ' + btns.length + ' boutons trouvés vs 3 attendus'); }
+        document.querySelector('#summary-heading').textContent = s.headings.summary;
+        document.querySelector('#skills-heading').textContent = s.headings.skills;
+        document.querySelector('#experience-heading').textContent = s.headings.experience;
+        document.querySelector('#certifications-heading').textContent = s.headings.certifications;
+        document.querySelector('#education-heading').textContent = s.headings.education;
+        document.querySelector('#languages-heading').textContent = s.headings.languages;
+        document.querySelector('#awards-heading').textContent = s.headings.awards;
+        document.querySelector('#portfolio-heading').textContent = s.headings.portfolio;
+        document.querySelector('#contact-heading').textContent = s.headings.contact;
+        setListHtml('.summary-card p', s.summary);
+        setCoreList('.skill-category h3', s.skillTitles, false);
+        var cats = document.querySelectorAll('.skill-category');
+        if (cats.length === s.skillTagsByCat.length) {
+            for (var i = 0; i < cats.length; i++) setList('.skill-tag', s.skillTagsByCat[i], cats[i]);
+        } else { err('.skill-category : ' + cats.length + ' vs ' + s.skillTagsByCat.length); }
+        var items = document.querySelectorAll('.timeline-item');
+        if (items.length === s.exp.length) {
+            for (var j = 0; j < items.length; j++) {
+                var it = items[j], e = s.exp[j];
+                it.querySelector('.experience-title h3').textContent = e.title;
+                it.querySelector('.experience-meta .date').textContent = e.date;
+                setCore(it.querySelector('.experience-meta .location'), e.location, false);
+                setListHtml('.experience-description li', e.bullets, it);
+            }
+        } else { err('.timeline-item : ' + items.length + ' vs ' + s.exp.length); }
+        var certs = document.querySelectorAll('.certification-card');
+        if (certs.length === s.certs.length) {
+            for (var k = 0; k < certs.length; k++) {
+                certs[k].querySelector('.cert-details h4').textContent = s.certs[k].h4;
+                certs[k].querySelector('.cert-details span').textContent = s.certs[k].span;
+                setCore(certs[k].querySelector('.cert-link'), s.certs[k].link, true);
+            }
+        } else { err('.certification-card : ' + certs.length + ' vs ' + s.certs.length); }
+        document.querySelector('.education-details h3').textContent = s.edu.h3;
+        document.querySelector('.education-details .school').textContent = s.edu.school;
+        document.querySelector('.education-details p:not(.school):not(.year)').innerHTML = s.edu.major;
+        setCore(document.querySelector('.education-details .year'), s.edu.year, false);
+        var lc = document.querySelectorAll('.language-card');
+        if (lc.length === s.langs.length) {
+            for (var l = 0; l < lc.length; l++) {
+                lc[l].querySelector('h4').textContent = s.langs[l].h4;
+                lc[l].querySelector('.language-level').textContent = s.langs[l].level;
+            }
+        } else { err('.language-card : ' + lc.length + ' vs ' + s.langs.length); }
+        document.querySelector('.award-details h3').textContent = s.award.h3;
+        document.querySelector('.award-details p:not(.year)').textContent = s.award.org;
+        setCore(document.querySelector('.award-details .year'), s.award.year, false);
+        var pf = document.querySelectorAll('.portfolio-item');
+        if (pf.length === s.portfolio.length) {
+            for (var m = 0; m < pf.length; m++) {
+                var card = pf[m], p = s.portfolio[m];
+                card.querySelector('.portfolio-type-badge').textContent = p.badge;
+                card.querySelector('.portfolio-content h4').textContent = p.h4;
+                card.querySelector('.portfolio-content p').textContent = p.p;
+                setList('.portfolio-tag', p.tags, card);
+                setCore(card.querySelector('.portfolio-link'), p.link, true);
+            }
+        } else { err('.portfolio-item : ' + pf.length + ' vs ' + s.portfolio.length); }
+        var cc = document.querySelectorAll('.contact-card');
+        if (cc.length === s.contact.length) {
+            for (var n = 0; n < cc.length; n++) {
+                cc[n].querySelector('.contact-details h4').textContent = s.contact[n].h4;
+                cc[n].querySelector('.contact-details span').textContent = s.contact[n].span;
+            }
+        } else { err('.contact-card : ' + cc.length + ' vs ' + s.contact.length); }
+        var fps = document.querySelectorAll('.footer-content p');
+        if (fps.length >= 2) { fps[0].textContent = s.footerCopy; fps[1].textContent = s.footerTagline; }
+        var bt = document.querySelector('.back-to-top a');
+        if (bt) bt.textContent = s.backTop;
+        var soc = document.querySelector('.social-links a:not([data-linkedin])');
+        if (soc) soc.setAttribute('aria-label', s.socialFormAria);
+    }
+
+    /* ---------- SEO par langue ---------- */
+    function setMetaContent(sel, value) {
+        var m = document.querySelector(sel);
+        if (m && value) m.setAttribute('content', value);
+    }
+    function applySeo(lang) {
+        var c = CONFIG.seo[lang];
+        var title = lang === 'en' ? EN.title : c.title;
+        var desc = lang === 'en' ? EN.metaDesc : c.description;
+        var ogT = lang === 'en' ? EN.ogTitle : c.title;
+        var ogD = lang === 'en' ? EN.ogDesc : c.description;
+        document.title = title;
+        setMetaContent('meta[name="description"]', desc);
+        setMetaContent('meta[property="og:title"]', ogT);
+        setMetaContent('meta[property="og:description"]', ogD);
+        setMetaContent('meta[name="twitter:title"]', ogT);
+        setMetaContent('meta[name="twitter:description"]', ogD);
+        var loc = document.querySelector('meta[property="og:locale"]');
+        if (!loc) {
+            loc = document.createElement('meta');
+            loc.setAttribute('property', 'og:locale');
+            document.head.appendChild(loc);
+        }
+        loc.setAttribute('content', lang === 'en' ? 'en_US' : c.locale);
+        document.documentElement.lang = lang;
+        document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+    }
+
+    /* ---------- CV + LinkedIn par langue ---------- */
+    function applyLinks(lang) {
+        var cvName = CONFIG.cvFiles[lang];
+        var els = document.querySelectorAll('[data-cv]');
+        for (var i = 0; i < els.length; i++) {
+            els[i].setAttribute('href', cvName);
+            els[i].setAttribute('download', cvName);
+        }
+        var lk = document.querySelectorAll('[data-linkedin]');
+        for (var j = 0; j < lk.length; j++) {
+            lk[j].setAttribute('href', CONFIG.linkedin[lang]);
+        }
+    }
+
+    /* ---------- changement de langue ---------- */
+    function setLang(lang, persist) {
+        if (CONFIG.langs.indexOf(lang) === -1) lang = 'en';
+        current = lang;
+        try {
+            var state = (lang === 'en') ? EN : T[lang];
+            if (!state) { err('traduction manquante : ' + lang); return; }
+            applyAll(state);
+            applySeo(lang);
+            applyLinks(lang);
+        } catch (e) {
+            err('exception : ' + (e && e.message ? e.message : String(e)));
+        }
+        var btns = document.querySelectorAll('.lang-btn');
+        for (var i = 0; i < btns.length; i++) {
+            var on = btns[i].getAttribute('data-lang') === lang;
+            btns[i].classList.toggle('is-active', on);
+            btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+        }
+        if (persist) {
+            try { localStorage.setItem(CONFIG.storageKey, lang); } catch (e2) { /* stockage indisponible */ }
+        }
+        window.__I18N = { lang: current, errors: STATUS.errors };
+    }
+
+    function initI18n() {
+        EN = captureAll();
+        var saved = 'en';
+        try { saved = localStorage.getItem(CONFIG.storageKey) || 'en'; } catch (e) { /* ok */ }
+        var btns = document.querySelectorAll('.lang-btn');
+        for (var i = 0; i < btns.length; i++) {
+            btns[i].addEventListener('click', function () {
+                setLang(this.getAttribute('data-lang'), true);
+            });
+        }
+        setLang(saved, false);
+        window.__I18N_STATUS = function () { return { lang: current, errors: STATUS.errors.slice() }; };
+        window.__I18N_SETLANG = function (l) { setLang(l, false); };
+    }
+
+    /* =====================================================================
+       TRADUCTION FRANÇAISE — réécriture humaine fidèle au contenu original
+       ===================================================================== */
+    T.fr = {
+        skip: "Aller au contenu principal",
+        navAria: "Navigation principale",
+        nav: ["Résumé", "Compétences", "Expérience", "Certifications", "Portfolio", "Formation", "Langues", "Contact"],
+        h1: "Hocemedin Benghorbel",
+        tagline: "Rédacteur Technique • Docs-as-Code • Documentation Vidéo • Workflows Assistés par l'IA",
+        headerLoc: "Ariana, Tunisie",
+        btnContact: { text: "Me contacter", aria: "Contacter Hocemedin via le formulaire" },
+        btnLinkedin: { text: "LinkedIn", aria: "Voir le profil LinkedIn" },
+        btnCv: { text: "Télécharger le CV", aria: "Télécharger le CV au format PDF" },
+        headings: {
+            summary: "Résumé Professionnel",
+            skills: "Compétences Clés",
+            experience: "Expérience Professionnelle",
+            certifications: "Certifications",
+            education: "Formation",
+            languages: "Langues",
+            awards: "Distinctions & Prix",
+            portfolio: "Portfolio de Rédaction Technique",
+            contact: "Contact"
+        },
+        summary: [
+            "<span class='highlight'>Rédacteur technique</span> spécialisé en <span class='highlight'>docs-as-code</span>, <span class='highlight'>documentation produit</span> et <span class='highlight'>workflows assistés par l'IA</span>. J'écris, structure et livre la documentation comme les équipes d'ingénierie livrent leur code : Markdown, Git, pull requests, revue par les pairs et pipelines de publication CI/CD.",
+            "Mon objectif ? <span class='highlight'>Donner aux utilisateurs les moyens d'agir et améliorer l'utilisabilité des produits</span> grâce à des contenus clairs et concis, tout en inscrivant les équipes dans une démarche d'amélioration continue.",
+            "Mon expertise couvre les <span class='highlight'>guides utilisateur, bases de connaissances, notes de version, documentation API, tutoriels vidéo et supports de formation</span>, sur une stack docs-as-code (Markdown, Git, Hugo, Jenkins, Azure DevOps) et accélérée par des outils d'IA tels que Cursor et Claude — toujours avec des garde-fous et une relecture humaine. J'accompagne le contenu écrit de tutoriels vidéo et de guides visuels qui aident les utilisateurs à démarrer plus vite. Mon parcours en support produit et en tests garantit des contenus justes, ancrés dans le travail réel des utilisateurs. Migrer une documentation vers le docs-as-code ou lancer des programmes d'onboarding client : je m'épanouis dans les environnements collaboratifs où l'innovation rencontre l'exécution."
+        ],
+        skillTitles: [
+            "Rédaction Technique",
+            "Docs-as-Code",
+            "Workflows Assistés par l'IA",
+            "Documentation Vidéo",
+            "Outils & Technologies",
+            "Assurance Qualité",
+            "Soft Skills"
+        ],
+        skillTagsByCat: [
+            [
+                "Guides Utilisateur",
+                "Base de Connaissances",
+                "Notes de Version",
+                "Documentation API",
+                "Procédures (SOPs)",
+                "Supports de Formation",
+                "Swagger/OpenAPI",
+                "Architecture de l'Information",
+                "Localisation (EN/FR)"
+            ],
+            [
+                "Markdown",
+                "Git",
+                "Hugo",
+                "Pull Requests & Revue par les Pairs",
+                "CI/CD (Jenkins, Azure DevOps)",
+                "Front Matter & Navigation",
+                "Docker",
+                "VS Code / Cursor"
+            ],
+            [
+                "Cursor",
+                "Claude",
+                "Ingénierie de Prompts",
+                "Skills & Garde-fous Réutilisables",
+                "Traduction Assistée par IA",
+                "Revue Humaine (Human-in-the-Loop)"
+            ],
+            [
+                "Tutoriels Vidéo",
+                "Capture d'Écran",
+                "Camtasia",
+                "Snagit",
+                "Montage Vidéo",
+                "Sous-titrage",
+                "Démos Interactives Storylane",
+                "Chartes Visuelles"
+            ],
+            [
+                "Jira",
+                "Confluence",
+                "GitHub",
+                "Trello",
+                "Postman",
+                "Salesforce",
+                "CRM",
+                "WordPress"
+            ],
+            [
+                "Certifié ISTQB®",
+                "Tests Manuels",
+                "Tests Automatisés",
+                "Tests de Régression",
+                "Tests API",
+                "Recette Utilisateur (UAT)",
+                "Tests de Performance"
+            ],
+            [
+                "Agile/Scrum",
+                "Support Technique",
+                "Formation d'Équipe",
+                "Gestion de Crise",
+                "Relation Client"
+            ]
+        ],
+        exp: [
+            {
+                title: "Rédacteur Technique • Documentation Produit",
+                date: "Oct 2026 – Aujourd'hui",
+                location: "Tunis, Tunisie",
+                bullets: [
+                    "Docs-as-Code : rédaction de la documentation produit en Markdown avec front matter, versionnée sous Git avec branches de fonctionnalités, pull requests et revue par les pairs, puis générée en sites statiques Hugo",
+                    "Publication CI/CD : travail avec les pipelines Jenkins et Azure DevOps sur les environnements dev, test, UAT et production, et gestion des redirections, des menus de navigation et des structures de sites localisées (EN/FR/DE/NL)",
+                    "Documentation Produit : maintenance des articles de base de connaissances, notes de version et changelogs d'Ekara et Uptrends dans un workflow agile Jira et Trello",
+                    "Documentation Vidéo : production de tutoriels vidéo Ekara et de contenus de formation (capture d'écran, montage, lissage du curseur, sous-titrage), contribution aux décisions de la boîte à outils visuelle de l'équipe (Snagit, Camtasia, Storylane) et planification de nouveaux supports vidéo pour Ekara et Uptrends",
+                    "Workflows Assistés par l'IA : utilisation de Cursor et Claude avec prompts, skills réutilisables et garde-fous pour rédiger, convertir et relire la documentation avec une étape de validation humaine, réduisant une tâche de lecture de ~3 heures à <strong>35 minutes</strong> grâce au résumé de 35 pages Confluence",
+                    "Migration & Architecture de l'Information : élaboration du plan de migration de plus de 2 000 pages de documentation Ekara depuis Confluence vers une plateforme Markdown/Hugo (périmètre, risques, rôles, jalons) et restructuration de la documentation d'installation, réduite de <strong>45 %</strong> (d'environ 470 à 230 pages)",
+                    "Localisation : construction d'une référence bilingue FR/EN de <strong>460</strong> termes d'interface à partir des fichiers de ressources, pour une traduction assistée par IA cohérente"
+                ]
+            },
+            {
+                title: "Analyste QA • Rédacteur Technique",
+                date: "Oct 2024 – Oct 2026",
+                location: "Tunis, Tunisie",
+                bullets: [
+                    "Intégration QA & Documentation : exploitation d'une connaissance fonctionnelle approfondie pour rédiger des guides utilisateur, systèmes d'aide en ligne et procédures (SOPs) exacts, réduisant le délai de publication de <strong>75 %</strong>",
+                    "Validation API : exécution de tests d'API avec Postman en mettant à jour la documentation Swagger/OpenAPI",
+                    "Support Agile : participation aux cérémonies Agile/Scrum pour définir les critères d'acceptation et les cas de test",
+                    "Gestion de la Base de Connaissances : gestion du cycle de vie des défauts et création de guides de dépannage proactifs dans Confluence",
+                    "Animation de la recette utilisateur (UAT) et création de supports de formation faisant le pont entre fonctionnalités techniques et adoption par les utilisateurs"
+                ]
+            },
+            {
+                title: "Support Technique Bilingue Senior (QoE)",
+                date: "Fév 2023 – Oct 2024",
+                location: "Tunis, Tunisie",
+                bullets: [
+                    "Gestion des ressources et planification des stratégies de test : création de scénarios, gestion des alertes et tests de régression",
+                    "Conduite réussie de réunions de crise avec les clients, en maintenant leur satisfaction",
+                    "Référent technique de l'équipe, avec communication des incidents aux équipes R&D et OPS",
+                    "Installation de solutions de monitoring de bout en bout pour améliorer les processus de travail",
+                    "Analyse des incidents et mise en place de plans d'action pour l'amélioration continue"
+                ]
+            },
+            {
+                title: "Technicien Support Technique Bilingue (QoE)",
+                date: "Avr 2022 – Fév 2023",
+                location: "Tunis, Tunisie",
+                bullets: [
+                    "Supervision des moniteurs et création des plans de test pour les plateformes Web, Mobile et Desktop",
+                    "Mise en place d'environnements de test et de scripts d'automatisation, avec analyse des logs pour améliorer les performances",
+                    "Conduite de formations clients en français et en anglais sur l'outil IP-label EKARA",
+                    "Mesure de la Qualité d'Expérience Utilisateur (QoE) des applications et services web"
+                ]
+            },
+            {
+                title: "Conseiller Support Client Bilingue",
+                date: "Nov 2021 – Avr 2022",
+                location: "Tunisie",
+                bullets: [
+                    "Facilitation de la communication et de la résolution de problèmes de complexité moyenne à élevée",
+                    "Attentes dépassées de manière constante à chaque interaction client",
+                    "Diffusion d'informations exactes et complètes en mobilisant les outils et processus appropriés"
+                ]
+            },
+            {
+                title: "Chargé de Contenu Digital",
+                date: "Fév 2020 – Nov 2021",
+                location: "Tunis, Tunisie",
+                bullets: [
+                    "Gestion et mise à jour proactive de plus de <strong>60 %</strong> du catalogue produits",
+                    "Collaboration avec le marketing produit pour améliorer les KPI grâce à des décisions fondées sur les données",
+                    "Création de modèles avec les outils Adobe et intégration dans la plateforme CRM interne",
+                    "Facilitation de la localisation du contenu web mondial et garantie de la qualité des traductions"
+                ]
+            },
+            {
+                title: "Support Technique Client • Graphiste Print",
+                date: "Fév 2019 – Fév 2020",
+                location: "Tunisie",
+                bullets: [
+                    "Diagnostic et correction de plus de <strong>70 fichiers de design par jour</strong>",
+                    "Réponse à environ <strong>50 demandes clients par jour</strong> en moyenne",
+                    "Utilisation de Salesforce pour la gestion quotidienne des dossiers et tickets clients"
+                ]
+            },
+            {
+                title: "Chargé de Contenu Digital • Graphiste",
+                date: "Fév 2018 – Nov 2018",
+                location: "Tunis, Tunisie",
+                bullets: [
+                    "Développement des communications entrantes et sortantes, campagnes d'email marketing incluses",
+                    "Contribution à la refonte du site web de la Douane Nationale sous WordPress",
+                    "Application des bonnes pratiques SEO pour des contenus conformes aux standards de la marque"
+                ]
+            },
+            {
+                title: "Graphiste • Spécialiste Branding",
+                date: "Mars 2016 – Fév 2018",
+                location: "Tunis, Tunisie",
+                bullets: [
+                    "Conception et exécution d'une refonte complète de l'identité de marque",
+                    "Animation de plus de <strong>5 ateliers</strong> d'initiation au design graphique",
+                    "Création de supports de marque en ligne engageants : landing pages et bannières"
+                ]
+            },
+            {
+                title: "Technicien Support Utilisateur",
+                date: "Juil 2010 – Mai 2012",
+                location: "Ariana, Tunisie",
+                bullets: [
+                    "Collaboration au lancement de l'équipe de support en ligne, avec un niveau de satisfaction maintenu au-dessus de <strong>90 %</strong>",
+                    "Diagnostic et résolution des problèmes techniques par reproduction et analyse",
+                    "Tenue d'un journal organisé des problèmes et solutions pour les analystes du support technique"
+                ]
+            }
+        ],
+        certs: [
+            {
+                h4: "Testeur Certifié ISTQB® – Niveau Fondamental",
+                span: "International Software Testing Qualifications Board",
+                link: "Voir le certificat"
+            },
+            {
+                h4: "Certificat Google IT Support",
+                span: "Google",
+                link: "Voir le certificat"
+            },
+            {
+                h4: "Certificat EF SET d'Anglais : C1 Avancé",
+                span: "EF Education First",
+                link: "Voir le certificat"
+            },
+            {
+                h4: "BTech en Ingénierie Électronique",
+                span: "Qualifications Académiques Internationales Vérifiées",
+                link: "Voir le certificat"
+            }
+        ],
+        edu: {
+            h3: "Brevet de Technologie (BTech)",
+            school: "Centre Sectoriel de Formation en Industries Électriques et Électroniques, Tunis",
+            major: "<strong>Spécialité :</strong> Technologie de maintenance et de réparation en électricité et électronique",
+            year: "2008 – 2010"
+        },
+        langs: [
+            { h4: "Arabe", level: "Langue maternelle / Bilingue" },
+            { h4: "Français", level: "Langue maternelle / Bilingue" },
+            { h4: "Anglais", level: "C1 Avancé (Professionnel complet)" }
+        ],
+        award: {
+            h3: "Prix de Publication au Concours International de Poésie",
+            org: "« Castello di Duino » • Italie",
+            year: "2011"
+        },
+        portfolio: [
+            {
+                badge: "Wiki",
+                h4: "Base de Connaissances Produit",
+                p: "Documentation wiki complète couvrant les fonctionnalités du produit, les guides de dépannage et les bonnes pratiques pour les utilisateurs finaux.",
+                tags: ["Confluence", "Guide Utilisateur", "SOPs"],
+                link: "Consulter la documentation"
+            },
+            {
+                badge: "Vidéo",
+                h4: "Tutoriel de Découverte du Produit",
+                p: "Tutoriel vidéo pas à pas présentant les fonctionnalités clés et les workflows du produit aux nouveaux utilisateurs.",
+                tags: ["Tutoriel", "Onboarding", "Formation"],
+                link: "Regarder la vidéo"
+            },
+            {
+                badge: "Docs API",
+                h4: "Documentation de Référence API",
+                p: "Documentation API complète : endpoints, exemples de requêtes/réponses et guides d'authentification, avec Swagger/OpenAPI.",
+                tags: ["Swagger", "OpenAPI", "REST API"],
+                link: "Voir la documentation API"
+            }
+        ],
+        contact: [
+            { h4: "Formulaire de Contact", span: "Envoyez-moi un message" },
+            { h4: "LinkedIn", span: "hocemedine-benghorbel" },
+            { h4: "Localisation", span: "Ariana, Tunisie" }
+        ],
+        footerCopy: "© 2026 Hocemedin Benghorbel. Tous droits réservés.",
+        footerTagline: "Rédacteur Technique • Docs-as-Code • Documentation Vidéo • Workflows Assistés par l'IA",
+        backTop: "↑ Retour en haut",
+        socialFormAria: "Formulaire de contact"
+    };
+
+    /* =====================================================================
+       TRANSLATION ARABIC — faithful, natural human rewrite (RTL)
+       ===================================================================== */
+    T.ar = {
+        skip: "الانتقال إلى المحتوى الرئيسي",
+        navAria: "التنقل الرئيسي",
+        nav: ["الملخص", "المهارات", "الخبرة", "الشهادات", "معرض الأعمال", "التعليم", "اللغات", "التواصل"],
+        h1: "حسام الدين بن غربال",
+        tagline: "كاتب تقني • التوثيق ككود • التوثيق بالفيديو • سير عمل مدعوم بالذكاء الاصطناعي",
+        headerLoc: "أريانة، تونس",
+        btnContact: { text: "تواصل معي", aria: "التواصل مع حسام الدين عبر النموذج" },
+        btnLinkedin: { text: "LinkedIn", aria: "عرض ملف LinkedIn" },
+        btnCv: { text: "تحميل السيرة الذاتية", aria: "تحميل السيرة الذاتية بصيغة PDF" },
+        headings: {
+            summary: "الملخص المهني",
+            skills: "الكفاءات الأساسية",
+            experience: "الخبرة المهنية",
+            certifications: "الشهادات",
+            education: "التعليم",
+            languages: "اللغات",
+            awards: "الجوائز والتكريمات",
+            portfolio: "معرض أعمال الكتابة التقنية",
+            contact: "معلومات التواصل"
+        },
+        summary: [
+            "<span class='highlight'>كاتب تقني</span> متخصص في <span class='highlight'>التوثيق ككود (docs-as-code)</span> و<span class='highlight'>توثيق المنتجات</span> و<span class='highlight'>سير العمل المدعوم بالذكاء الاصطناعي</span>. أكتب الوثائق وأنظمها وأسلّمها تماماً كما تسلّم فرق الهندسة الشيفرة البرمجية: Markdown وGit وطلبات الدمج (Pull Requests) والمراجعة من الأقران وخطوط النشر CI/CD.",
+            "هدفي؟ <span class='highlight'>تمكين المستخدمين وتحسين قابلية استخدام المنتجات</span> من خلال محتوى واضح وموجز، مع قيادة التحسين المستمر داخل الفرق.",
+            "تمتد خبرتي إلى <span class='highlight'>أدلة المستخدم وقواعد المعرفة وملاحظات الإصدارات ووثائق الـAPI والدروس المرئية والمواد التدريبية</span>، على منظومة docs-as-code (‏Markdown وGit وHugo وJenkins وAzure DevOps) ومعزّزة بأدوات الذكاء الاصطناعي مثل Cursor وClaude، دوماً مع ضوابط ومراجعة بشرية. أكمّل المحتوى المكتوب بدروس فيديو وأدلة بصرية تساعد المستخدمين على البدء بسرعة أكبر. وخلفيتي في دعم المنتجات والاختبار تجعل ما أكتبه دقيقاً ومرتكزاً على طريقة عمل المستخدمين الفعلية. سواء أكان الأمر ترحيل وثائق إلى نظام docs-as-code أم إطلاق برامج تأهيل العملاء، أزدهر في البيئات التعاونية التي تلتقي فيها الابتكار بالتنفيذ."
+        ],
+        skillTitles: [
+            "الكتابة التقنية",
+            "التوثيق ككود (Docs-as-Code)",
+            "سير العمل المدعوم بالذكاء الاصطناعي",
+            "التوثيق بالفيديو",
+            "الأدوات والتقنيات",
+            "ضمان الجودة",
+            "المهارات الشخصية"
+        ],
+        skillTagsByCat: [
+            [
+                "أدلة المستخدم",
+                "قاعدة المعرفة",
+                "ملاحظات الإصدارات",
+                "وثائق الـAPI",
+                "الإجراءات الموحدة (SOPs)",
+                "المواد التدريبية",
+                "Swagger/OpenAPI",
+                "هندسة المعلومات",
+                "التوطين (EN/FR)"
+            ],
+            [
+                "Markdown",
+                "Git",
+                "Hugo",
+                "طلبات الدمج والمراجعة من الأقران",
+                "CI/CD ‏(Jenkins وAzure DevOps)",
+                "Front Matter والتنقل",
+                "Docker",
+                "VS Code / Cursor"
+            ],
+            [
+                "Cursor",
+                "Claude",
+                "هندسة الأوامر (Prompts)",
+                "مهارات وضوابط قابلة لإعادة الاستخدام",
+                "الترجمة بمساعدة الذكاء الاصطناعي",
+                "المراجعة البشرية ضمن الدورة"
+            ],
+            [
+                "دروس فيديو",
+                "تسجيل الشاشة",
+                "Camtasia",
+                "Snagit",
+                "مونتاج الفيديو",
+                "الترجمة المكتوبة (Subtitling)",
+                "العروض التفاعلية Storylane",
+                "الإرشادات البصرية"
+            ],
+            [
+                "Jira",
+                "Confluence",
+                "GitHub",
+                "Trello",
+                "Postman",
+                "Salesforce",
+                "CRM",
+                "WordPress"
+            ],
+            [
+                "حاصل على شهادة ISTQB®",
+                "الاختبار اليدوي",
+                "الاختبار الآلي",
+                "اختبار الانحدار",
+                "اختبار الـAPI",
+                "اختبار القبول (UAT)",
+                "اختبار الأداء"
+            ],
+            [
+                "Agile/Scrum",
+                "الدعم التقني",
+                "تدريب الفرق",
+                "إدارة الأزمات",
+                "علاقات العملاء"
+            ]
+        ],
+        exp: [
+            {
+                title: "كاتب تقني • توثيق المنتجات",
+                date: "أكتوبر 2026 – حتى الآن",
+                location: "تونس، تونس",
+                bullets: [
+                    "التوثيق ككود: كتابة وثائق المنتجات بصيغة Markdown مع Front Matter، وتخزينها في Git باستخدام فروع الميزات وطلبات الدمج والمراجعة من الأقران، ثم بناؤها كمواقع ثابتة بواسطة Hugo",
+                    "النشر عبر CI/CD: العمل مع خطوط Jenkins وAzure DevOps عبر بيئات التطوير والاختبار وقبول المستخدم (UAT) والإنتاج، وإدارة عمليات إعادة التوجيه وقوائم التنقل والبنى الموطّنة (EN/FR/DE/NL)",
+                    "توثيق المنتجات: صيانة مقالات قاعدة المعرفة وملاحظات الإصدارات وسجلات التغيير (Changelogs) لمنتجَي Ekara وUptrends ضمن سير عمل رشيق باستخدام Jira وTrello",
+                    "التوثيق بالفيديو: إنتاج دروس فيديو لمنتج Ekara ومحتوى تدريبي (تسجيل الشاشة، المونتاج، تنعيم حركة المؤشر، إضافة الترجمة المكتوبة)، والمساهمة في قرارات أدوات الفريق البصرية (Snagit وCamtasia وStorylane)، وتخطيط مواد فيديو تدريبية جديدة لـEkara وUptrends",
+                    "سير العمل المدعوم بالذكاء الاصطناعي: استخدام Cursor وClaude مع الأوامر والمهارات القابلة لإعادة الاستخدام والضوابط لصياغة الوثائق وتحويلها ومراجعتها مع خطوة تحقق بشري، ما اختصر مهمة قراءة تستغرق نحو 3 ساعات إلى <strong>35 دقيقة</strong> عبر تلخيص 35 صفحة من Confluence",
+                    "الترحيل وهندسة المعلومات: إعداد خطة ترحيل أكثر من 2000 صفحة من وثائق Ekara من Confluence إلى منصة Markdown/Hugo (النطاق، المخاطر، الأدوار، المحطات الرئيسية)، وإعادة هيكلة وثائق التثبيت بما قلّصها بنسبة <strong>45%</strong> (من نحو 470 إلى 230 صفحة)",
+                    "التوطين: بناء مرجع ثنائي اللغة FR/EN يضم <strong>460</strong> مصطلحاً من واجهات الاستخدام مستمداً من ملفات الموارد لضمان اتساق الترجمة بمساعدة الذكاء الاصطناعي"
+                ]
+            },
+            {
+                title: "محلل ضمان الجودة • كاتب تقني",
+                date: "أكتوبر 2024 – أكتوبر 2026",
+                location: "تونس، تونس",
+                bullets: [
+                    "تكامل ضمان الجودة والتوثيق: الاستفادة من معرفة وظيفية عميقة لكتابة أدلة مستخدم وأنظمة مساعدة عبر الإنترنت وإجراءات موحدة (SOPs) دقيقة، بما خفّض زمن النشر بنسبة <strong>75%</strong>",
+                    "التحقق من الـAPI: تنفيذ اختبارات الـAPI باستخدام Postman مع تحديث وثائق Swagger/OpenAPI",
+                    "دعم العمل الرشيق: المشاركة في فعاليات Agile/Scrum لتحديد معايير القبول وحالات الاختبار",
+                    "إدارة قاعدة المعرفة: إدارة دورة حياة العيوب وإنشاء أدلة استكشاف أخطاء واستئصالها استباقية في Confluence",
+                    "تيسير اختبار القبول (UAT) وإنشاء مواد تدريبية تربط بين الوظائف التقنية وتبنّي المستخدمين"
+                ]
+            },
+            {
+                title: "دعم تقني ثنائي اللغة أول (QoE)",
+                date: "فبراير 2023 – أكتوبر 2024",
+                location: "تونس، تونس",
+                bullets: [
+                    "إدارة الموارد وتخطيط استراتيجيات الاختبار بما يشمل إنشاء السيناريوهات وإدارة التنبيهات واختبارات الانحدار",
+                    "إدارة ناجحة لاجتماعات الأزمات مع العملاء مع الحفاظ على رضاهم",
+                    "العمل كمرجع تقني للفريق ونقل الحوادث إلى فرق البحث والتطوير (R&D) والعمليات (OPS)",
+                    "تركيب حلول مراقبة شاملة من البداية إلى النهاية لتحسين عمليات العمل",
+                    "تحليل الحوادث وتنفيذ خطط عمل من أجل التحسين المستمر"
+                ]
+            },
+            {
+                title: "مساعد دعم تقني ثنائي اللغة (QoE)",
+                date: "أبريل 2022 – فبراير 2023",
+                location: "تونس، تونس",
+                bullets: [
+                    "قيادة إشراف شاشات المراقبة وإنشاء خطط الاختبار لمنصات الويب والجوال وسطح المكتب",
+                    "إنشاء بيئات الاختبار ونصوص الأتمتة، وتحليل السجلات من أجل تحسين الأداء",
+                    "تنفيذ تدريبات للعملاء بالفرنسية والإنجليزية على أداة IP-label EKARA",
+                    "قياس جودة تجربة الاستخدام (QoE) للتطبيقات وخدمات الويب"
+                ]
+            },
+            {
+                title: "ممثل دعم عملاء ثنائي اللغة",
+                date: "نوفمبر 2021 – أبريل 2022",
+                location: "تونس",
+                bullets: [
+                    "تيسير التواصل وحل المشكلات متوسطة إلى عالية التعقيد",
+                    "تجاوز التوقعات باستمرار في كل تفاعل مع العملاء",
+                    "تقديم معلومات دقيقة وكاملة بالاستناد إلى الأدوات والعمليات المناسبة"
+                ]
+            },
+            {
+                title: "مسؤول محتوى رقمي",
+                date: "فبراير 2020 – نوفمبر 2021",
+                location: "تونس، تونس",
+                bullets: [
+                    "إدارة وتحديث أكثر من <strong>60%</strong> من كتالوج المنتجات بشكل استباقي",
+                    "التعاون مع تسويق المنتجات لتحسين مؤشرات الأداء (KPIs) بقرارات مبنية على البيانات",
+                    "إنشاء قوالب باستخدام أدوات Adobe وإدراجها في منصة CRM الداخلية",
+                    "تيسير توطين المحتوى الرقمي العالمي وضمان جودة الترجمة"
+                ]
+            },
+            {
+                title: "الدعم التقني لخدمة العملاء • مصمم طباعة",
+                date: "فبراير 2019 – فبراير 2020",
+                location: "تونس",
+                bullets: [
+                    "تشخيص وتصحيح أكثر من <strong>70 ملف تصميم يومياً</strong>",
+                    "الرد على ما معدله <strong>50 استفساراً من العملاء يومياً</strong>",
+                    "استخدام Salesforce للإدارة اليومية لملفات العملاء والتذاكر"
+                ]
+            },
+            {
+                title: "مسؤول محتوى رقمي • مصمم جرافيك",
+                date: "فبراير 2018 – نوفمبر 2018",
+                location: "تونس، تونس",
+                bullets: [
+                    "تطوير التواصل الداخل والخارج بما يشمل حملات التسويق عبر البريد الإلكتروني",
+                    "المساهمة في إعادة تصميم موقع الإدارة الجمركية الوطنية باستخدام WordPress",
+                    "الاستفادة من أفضل ممارسات تحسين محركات البحث (SEO) لضمان دعم المحتوى لمعايير العلامة التجارية"
+                ]
+            },
+            {
+                title: "مصمم جرافيك • متخصص هوية بصرية",
+                date: "مارس 2016 – فبراير 2018",
+                location: "تونس، تونس",
+                bullets: [
+                    "تطوير وتنفيذ إعادة تصميم شاملة للهوية البصرية للعلامة التجارية",
+                    "قيادة أكثر من <strong>5 ورشات</strong> تعريفية بالتصميم الجرافيكي",
+                    "إنشاء مواد إبداعية جذابة للعلامة التجارية عبر الإنترنت تشمل صفحات الهبوط واللافتات الإعلانية"
+                ]
+            },
+            {
+                title: "فني دعم المستخدمين",
+                date: "يوليو 2010 – مايو 2012",
+                location: "أريانة، تونس",
+                bullets: [
+                    "التعاون في إطلاق فريق الدعم عبر الإنترنت مع الحفاظ على مستويات رضا تفوق <strong>90%</strong>",
+                    "تشخيص المشكلات التقنية وحلها عبر إعادة إنتاجها وتحليلها",
+                    "الاحتفاظ بسجل منظم للمشكلات والحلول لفائدة محللي الدعم التقني"
+                ]
+            }
+        ],
+        certs: [
+            {
+                h4: "اختبار معتمد ISTQB® – المستوى التأسيسي",
+                span: "المجلس الدولي لمؤهلات اختبار البرمجيات",
+                link: "عرض الشهادة"
+            },
+            {
+                h4: "شهادة Google للدعم التقني (IT Support)",
+                span: "Google",
+                link: "عرض الشهادة"
+            },
+            {
+                h4: "شهادة EF SET في اللغة الإنجليزية: C1 متقدم",
+                span: "EF Education First",
+                link: "عرض الشهادة"
+            },
+            {
+                h4: "بكالوريوس تقني (BTech) في هندسة الإلكترونيات",
+                span: "مؤهلات أكاديمية دولية موثّقة",
+                link: "عرض الشهادة"
+            }
+        ],
+        edu: {
+            h3: "بكالوريوس تقني (BTech)",
+            school: "المركز القطاعي لتكوين صناعات الكهرباء والإلكترونيك، تونس",
+            major: "<strong>التخصص:</strong> تقنية صيانة وإصلاح الأنظمة الكهربائية والإلكترونية",
+            year: "2008 – 2010"
+        },
+        langs: [
+            { h4: "العربية", level: "لغة أم / ثنائية اللغة" },
+            { h4: "الفرنسية", level: "لغة أم / ثنائية اللغة" },
+            { h4: "الإنجليزية", level: "C1 متقدم (مستوى مهني كامل)" }
+        ],
+        award: {
+            h3: "جائزة النشر في المسابقة الدولية للشعر",
+            org: "« Castello di Duino » • إيطاليا",
+            year: "2011"
+        },
+        portfolio: [
+            {
+                badge: "ويكي",
+                h4: "قاعدة معرفة المنتج",
+                p: "وثائق ويكي شاملة تغطي ميزات المنتج وأدلة استكشاف الأخطاء وإصلاحها وأفضل الممارسات الموجهة للمستخدمين النهائيين.",
+                tags: ["Confluence", "دليل المستخدم", "SOPs"],
+                link: "استعراض الوثائق"
+            },
+            {
+                badge: "فيديو",
+                h4: "درس تعريفي بالمنتج",
+                p: "درس فيديو خطوة بخطوة يستعرض أبرز ميزات المنتج ومسارات العمل الموجهة للمستخدمين الجدد.",
+                tags: ["درس تعريفي", "تأهيل", "تدريب"],
+                link: "مشاهدة الفيديو"
+            },
+            {
+                badge: "وثائق API",
+                h4: "وثائق مرجعية للـAPI",
+                p: "وثائق API كاملة تشمل نقاط النهاية (Endpoints) وأمثلة الطلبات والاستجابات وأدلة المصادقة باستخدام Swagger/OpenAPI.",
+                tags: ["Swagger", "OpenAPI", "REST API"],
+                link: "عرض وثائق الـAPI"
+            }
+        ],
+        contact: [
+            { h4: "نموذج التواصل", span: "أرسل لي رسالة" },
+            { h4: "LinkedIn", span: "hocemedine-benghorbel" },
+            { h4: "الموقع", span: "أريانة، تونس" }
+        ],
+        footerCopy: "© 2026 حسام الدين بن غربال. جميع الحقوق محفوظة.",
+        footerTagline: "كاتب تقني • التوثيق ككود • التوثيق بالفيديو • سير عمل مدعوم بالذكاء الاصطناعي",
+        backTop: "↑ العودة إلى الأعلى",
+        socialFormAria: "نموذج التواصل"
+    };
+
+    /* ---------- démarrage ---------- */
+    initI18n();
+})();
+
     </script>
 </body>
 </html>
